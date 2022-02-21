@@ -4,7 +4,7 @@
 
 If you receive this error you exceeded the request rate limit of the too good to go API. This results in a temporary ban, so try again later or try using a different IP.
 
-To solve the issue make sure you are using the latest version of the tgtg-scanner and use a higher sleepTime (`config.ini`) or `SLEEP_TIME` (environment variable). A sleep time at about 60 seconds seems to be fine. Lower values may result in a temporary ban.
+To solve the issue make sure you are using the latest version of the tgtg-scanner and use a higher sleepTime (`config.ini`) or `SLEEP_TIME` (environment variable). A sleep time at about 60 seconds (default value) seems to be fine. Lower values may result in a temporary ban.
 
 ## 2. How do I setup the tgtg-scanner in the Synology DSM Docker app?
 
