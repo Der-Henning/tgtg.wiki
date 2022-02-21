@@ -1,5 +1,3 @@
-# FAQ - Frequently Asked Questions
-
 ## 1. I am getting Error 403 all the time.
 
 If you receive this error you exceeded the request rate limit of the too good to go API. This results in a temporary ban, so try again later or try using a different IP.
