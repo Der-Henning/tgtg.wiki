@@ -1,8 +1,14 @@
 ## 1. I am getting Error 403 all the time.
 
-If you receive this error you exceeded the request rate limit of the too good to go API. This results in a temporary ban, so try again later or try using a different IP.
+### Cause
+If you see this error you where blocked from using the TGTG API. It is usually caused by a too high request rate. Since tools like this scanner violate the terms and conditions of TGTG they try to detect the corresponding request patterns and block them. These bans are usually temporary.
 
-To solve the issue make sure you are using the latest version of the tgtg-scanner and use a higher sleepTime (`config.ini`) or `SLEEP_TIME` (environment variable) between scans. A sleep time at about 60 seconds (default value) seems to be fine. Lower values may result in a temporary ban.
+### Possible Solutions
+1. Make sure you are using the latest version of the tgtg-scanner.
+2. Increase the sleepTime (`config.ini`) or `SLEEP_TIME` (environment variable) between API requests.
+3. Make sure you don't run multiple instances of the tgtg-scanner at the same time.
+4. Try using a different IP. Most ISP provide a new IP when you reconnect your internet connection.
+5. Wait some time. In most cases the error disappears after 24h.
 
 ## 2. How do I setup the tgtg-scanner in the Synology DSM Docker app?
 
