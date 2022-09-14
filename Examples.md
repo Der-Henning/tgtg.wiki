@@ -1,4 +1,4 @@
-# Webhook Openhab example
+## Webhook Openhab example
 
 With this configuration an openhab switch is triggered every time new items are available. I use it to make a LED lightstripe flash.
 
