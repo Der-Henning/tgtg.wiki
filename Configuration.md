@@ -36,9 +36,9 @@ Example to include the display name of the item: `${{display_name}}`
 | packaging_option |  | `BAG_ALLOWED` |
 | pickup_location |  | `Ballindamm 40, 20095 Hamburg, Deutschland` |
 | store_name | |
-| item_logo | item logo url |
-| item_cover | item cover url |
-| scanned_on | timestamp when the item was scanned |
+| item_logo | item logo url | `https://tgtg-mkt-cms-prod.s3.eu-west-1.amazonaws.com/13512/TGTG_Icon_White_Cirle_1988x1988px_RGB.png` |
+| item_cover | item cover url | `https://images.tgtg.ninja/standard_images/GENERAL/other1.jpg` |
+| scanned_on | timestamp when the item was scanned | `2023-02-14 20:43:21` |
 
 ## Cron Scheduler
 
