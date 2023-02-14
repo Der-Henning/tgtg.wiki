@@ -66,9 +66,9 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | config.ini | environment | description | default | required | variables |
 |------------|-------------|-------------|---------|----------|-----------|
 | Username | TGTG_USERNAME | Email connected to your TGTG Account |  | YES |
-| AccessToken | TGTG_ACCESS_TOKEN | TGTG API Access Token. |  | |
-| RefreshToken | TGTG_REFRESH_TOKEN | TGTG API Refresh Token. | | |
-| UserId | TGTG_USER_ID | TGTG API user ID. | | |
+| AccessToken | TGTG_ACCESS_TOKEN | TGTG API Access Token |  | |
+| RefreshToken | TGTG_REFRESH_TOKEN | TGTG API Refresh Token | | |
+| UserId | TGTG_USER_ID | TGTG API user ID | | |
 | Datadome | TGTG_DATADOME | TGTG API datadome protection cookie | | |
 
 
