@@ -57,8 +57,8 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Metrics | METRICS | enable Prometheus metrics HTTP server | `false` | 
 | MetricsPort | METRICS_PORTS | port for metrics server | `8000` | 
 | DisableTests | DISABLE_TESTS | disable test notifications on startup | `false` | 
-| quiet | QUIET | minimal console output | `false` | 
-| locale | LOCALE | localization | `en_US` | 
+| Quiet | QUIET | minimal console output | `false` | 
+| Locale | LOCALE | localization | `en_US` | 
 
 
 ### [TGTG] / TGTG account
@@ -80,15 +80,15 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 | config.ini | environment | description | default | required if enabled | variables |
 |------------|-------------|-------------|---------|:----------:|:-----------:|
-| enabled | CONSOLE | enable console notifications | `false` | |
-| body | CONSOLE_BODY | message body | `${{scanned_on}} ${{display_name}} - new amount: ${{items_available}}` | | YES |
-| cron | CONSOLE_CRON | enable notification only on schedule | `* * * * *` |
+| Enabled | CONSOLE | enable console notifications | `false` | |
+| Body | CONSOLE_BODY | message body | `${{scanned_on}} ${{display_name}} - new amount: ${{items_available}}` | | YES |
+| Cron | CONSOLE_CRON | enable notification only on schedule | `* * * * *` |
 
 ### [SMTP] / SMTP Notifier
 
 | config.ini | environment | description | default | required if enabled | variables |
 |------------|-------------|-------------|---------|:----------:|:-----------:|
-| enabled | SMTP | enable SMTP notifications | `false` |
+| Enabled | SMTP | enable SMTP notifications | `false` |
 | Host | SMTP_HOST | SMTP server host | `smtp.gmail.com` |
 | Port | SMTP_PORT | SMTP server port | `587` |
 | TLS | SMTP_TLS | enable TLS | `true`|
@@ -99,52 +99,52 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Recipient | SMTP_RECIPIENT | email recipient | | YES |
 | Subject | SMTP_SUBJECT | email subject | `New Magic Bags` | | YES |
 | Body | SMTP_BODY | email html body | `<b>${{display_name}}</b> </br> New Amount: ${{items_available}}` | | YES |
-| cron | SMTP_CRON | enable notification only on schedule | `* * * * *` |
+| Cron | SMTP_CRON | enable notification only on schedule | `* * * * *` |
 
 
 ### [PUSHSAFER] / Pushsafer Notifier
 
 | config.ini | environment | description | default | required if enabled | variables |
 |------------|-------------|-------------|---------|:----------:|:-----------:|
-| enabled | PUSH_SAFER | enable Pushsafer notifications | `false` |
+| Enabled | PUSH_SAFER | enable Pushsafer notifications | `false` |
 | Key | PUSH_SAFER_KEY | Pushsafer API key | | YES |
 | DeviceID | PUSH_SAFER_DEVICE_ID | Pushsafer device ID | | YES |
-| cron | PUSH_SAFER_CRON | enable notification only on schedule | `* * * * *` |
+| Cron | PUSH_SAFER_CRON | enable notification only on schedule | `* * * * *` |
 
 
 ### [IFTTT] / IFTTT Notifier
 
 | config.ini | environment | description | default | required if enabled | variables |
 |------------|-------------|-------------|---------|:----------:|:-----------:|
-| enabled | IFTTT | enable IFTTT notifications | `false` |
-| event | IFTTT_EVENT | IFTTT webhook event |  | YES |
-| key | IFTTT_KEY | IFTTT webhook key |  | YES |
+| Enabled | IFTTT | enable IFTTT notifications | `false` |
+| Event | IFTTT_EVENT | IFTTT webhook event |  | YES |
+| Key | IFTTT_KEY | IFTTT webhook key |  | YES |
 | Body | IFTTT_BODY | JSON message body | `{"value1": "${{display_name}}", "value2": ${{items_available}}, "value3": "https://share.toogoodtogo.com/item/ ${{item_id}}"}` | | YES |
-| timeout | IFTTT_TIMEOUT | timeout for API requests | 60 |
-| cron | IFTTT_CRON | enable notification only on schedule | `* * * * *` |
+| Timeout | IFTTT_TIMEOUT | timeout for API requests | 60 |
+| Cron | IFTTT_CRON | enable notification only on schedule | `* * * * *` |
 
 
 ### [TELEGRAM] / Telegram Notifier
 
 | config.ini | environment | description | default | required if enabled | variables |
 |------------|-------------|-------------|---------|:----------:|:-----------:|
-| enabled | TELEGRAM | enable Telegram notifications | `false` |
-| token | TELEGRAM_TOKEN | Telegram Bot token | | YES |
-| chat_ids | TELEGRAM_CHAT_IDS | comma-separated list of chat ids |
-| body | TELEGRAM_BODY | message body | `*${{display_name}}* \n*Available*: ${{items_available}}\n*Price*: ${{price}} ${{currency}}\n*Pickup*: ${{pickupdate}}` | | YES
-| timeout | TELEGRAM_TIMEOUT | timeout for telegram API requests | 60 |
-| cron | TELEGRAM_CRON | enable notification only on schedule | `* * * * *` |
+| Enabled | TELEGRAM | enable Telegram notifications | `false` |
+| Token | TELEGRAM_TOKEN | Telegram Bot token | | YES |
+| Chat_IDs | TELEGRAM_CHAT_IDS | comma-separated list of chat ids |
+| Body | TELEGRAM_BODY | message body | `*${{display_name}}* \n*Available*: ${{items_available}}\n*Price*: ${{price}} ${{currency}}\n*Pickup*: ${{pickupdate}}` | | YES
+| Timeout | TELEGRAM_TIMEOUT | timeout for telegram API requests | 60 |
+| Cron | TELEGRAM_CRON | enable notification only on schedule | `* * * * *` |
 
 
 ### [WEBHOOK] / Webhook Notifier
 
 | config.ini | environment | description | default | required if enabled | variables |
 |------------|-------------|-------------|---------|:----------:|:-----------:|
-| enabled | WEBHOOK | enable Webhook notifications | `false` |
+| Enabled | WEBHOOK | enable Webhook notifications | `false` |
 | URL | WEBHOOK_URL | webhook endpoint | | YES |
 | Method | WEBHOOK_METHOD | request method | `POST` |
-| body | WEBHOOK_BODY | request body | `''` | | YES |
-| type | WEBHOOK_TYPE | request content type | `text/plain` |
-| headers | WEBHOOK_HEADERS | additional request headers as JSON | `{}` |
-| timeout | WEBHOOK_TIMEOUT | request timeout | `60` |
-| cron | WEBHOOK_CRON | enable notification only on schedule | `* * * * *` |
+| Body | WEBHOOK_BODY | request body | `''` | | YES |
+| Type | WEBHOOK_TYPE | request content type | `text/plain` |
+| Headers | WEBHOOK_HEADERS | additional request headers as JSON | `{}` |
+| Timeout | WEBHOOK_TIMEOUT | request timeout | `60` |
+| Cron | WEBHOOK_CRON | enable notification only on schedule | `* * * * *` |
