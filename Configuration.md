@@ -1,0 +1,145 @@
+## Basic configuration
+
+The only required option is the Email aka Username to your TGTG account.
+
+A minimalistic configuration could look like this:
+
+````ini
+[TGTG]
+Username = my_mail@example.com
+````
+
+This config will start the scanner and lead you through the login process. 
+After the successful login, you will see changes in the available amounts of your favorite magic bags in the console window.
+
+
+## Variables
+
+Some of the following options allow the inclusion of special variables that contain item (magic bag) information.
+
+Example to include the display name of the item: `${{display_name}}`
+
+| variable | description | example |
+|----------|-------------|---------|
+| item_id | unique identifier of the item | `123456` |
+| items_available | number of available items | `2` |
+| display_name | name of the item as in the APP |
+| description | item description |
+| price | item price | `5.50` |
+| currency | | `EUR` |
+| pickupdate | formatted string | `tomorrow, 18:00 - 21:50` |
+| favorite | is favorite | `YES` or `NO` |
+| rating |  | `3.5` |
+| buffet | is buffet | `YES` or `NO` |
+| item_category |  | `MEAL` |
+| item_name |  |
+| packaging_option |  | `BAG_ALLOWED` |
+| pickup_location |  | `Ballindamm 40, 20095 Hamburg, Deutschland` |
+| store_name | |
+| item_logo | item logo url |
+| item_cover | item cover url |
+| scanned_on | timestamp when the item was scanned |
+
+## Cron Scheduler
+
+For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
+
+## Available options
+
+### [MAIN] / general settings
+
+| config.ini | environment | description | default | required | variables |
+|------------|-------------|-------------|---------|----------|-----------|
+| Debug | DEBUG | Enable debugging mode | `false` | |
+| SleepTime | SLEEP_TIME | Time between two consecutive scans in seconds | `60` | |
+| ScheduleCron | SCHEDULE_CRON | Run only on schedule | `* * * * *` | |
+| ItemIDs | ITEM_IDS | Additional (none favorite) items to scan |  | |
+| Metrics | METRICS | Enable Prometheus metrics HTTP server | `false` | |
+| MetricsPort | METRICS_PORTS | Port for metrics server | `8000` | |
+| DisableTests | DISABLE_TESTS | Disable test notifications on startup | `false` | |
+| quiet | QUIET | Minimal console output | `false` | |
+| locale | LOCALE | Localization | `en_US` | |
+
+
+### [TGTG] / TGTG account
+
+| config.ini | environment | description | default | required | variables |
+|------------|-------------|-------------|---------|----------|-----------|
+| Username | TGTG_USERNAME | Email connected to your TGTG Account |  | YES |
+| AccessToken | TGTG_ACCESS_TOKEN | TGTG API Access Token. |  | |
+| RefreshToken | TGTG_REFRESH_TOKEN | TGTG API Refresh Token. | | |
+| UserId | TGTG_USER_ID | TGTG API user ID. | | |
+| Datadome | TGTG_DATADOME | TGTG API datadome protection cookie | | |
+
+
+### [CONSOLE] / Console Notifier
+
+| config.ini | environment | description | default | required | variables |
+|------------|-------------|-------------|---------|----------|-----------|
+| enabled | CONSOLE | enable console notifications | `false` | |
+| body | CONSOLE_BODY | message body | `${{scanned_on}} ${{display_name}} - new amount: ${{items_available}}` | | YES |
+| cron | CONSOLE_CRON | enable notification only on schedule | `* * * * *` |
+
+### [SMTP] / SMTP Notifier
+
+| config.ini | environment | description | default | required | variables |
+|------------|-------------|-------------|---------|----------|-----------|
+| enabled | SMTP | enable SMTP notifications | `false` |
+| Host | SMTP_HOST | SMTP server host | `smtp.gmail.com` |
+| Port | SMTP_PORT | SMTP server port | `587` |
+| TLS | SMTP_TLS | enable TLS | `true`|
+| SSL | SMTP_SSL | enable SSL | `false` |
+| Username | SMTP_USERNAME | Login username | 
+| Password | SMTP_PASSWORD | Login password |
+| Sender | SMTP_SENDER | mail sender |
+| Recipient | SMTP_RECIPIENT | mail recipient | | YES |
+| Subject | SMTP_SUBJECT | mail subject | `New Magic Bags` | | YES |
+| Body | SMTP_BODY | mail body | `<b>${{display_name}}</b> </br> New Amount: ${{items_available}}` | | YES |
+| cron | SMTP_CRON | enable notification only on schedule | `* * * * *` |
+
+
+### [PUSHSAFER] / Pushsafer Notifier
+
+| config.ini | environment | description | default | required | variables |
+|------------|-------------|-------------|---------|----------|-----------|
+| enabled | PUSH_SAFER | enable Pushsafer notifications | `false` |
+| Key | PUSH_SAFER_KEY | Pushsafer API key | | YES |
+| DeviceID | PUSH_SAFER_DEVICE_ID | Pushsafer device ID | | YES |
+| cron | PUSH_SAFER_CRON | enable notification only on schedule | `* * * * *` |
+
+
+### [IFTTT] / IFTTT Notifier
+
+| config.ini | environment | description | default | required | variables |
+|------------|-------------|-------------|---------|----------|-----------|
+| enabled | IFTTT | enable IFTTT notifications | `false` |
+| event | IFTTT_EVENT | IFTTT webhook event |  | YES |
+| key | IFTTT_KEY | IFTTT webhook key |  | YES |
+| Body | IFTTT_BODY | JSON message body | `{"value1": "${{display_name}}", "value2": ${{items_available}}, "value3": "https://share.toogoodtogo.com/item/${{item_id}}"}` | | YES |
+| cron | IFTTT_CRON | enable notification only on schedule | `* * * * *` |
+
+
+### [TELEGRAM] / Telegram Notifier
+
+| config.ini | environment | description | default | required | variables |
+|------------|-------------|-------------|---------|----------|-----------|
+| enabled | TELEGRAM | enable Telegram notifications | `false` |
+| token | TELEGRAM_TOKEN | Telegram Bot token | | YES |
+| chat_ids | TELEGRAM_CHAT_IDS | comma-separated list of chat ids |
+| body | TELEGRAM_BODY | message body | `*${{display_name}}*\n*Available*: ${{items_available}}\n*Price*: ${{price}} ${{currency}}\n*Pickup*: ${{pickupdate}}` | | YES
+| timeout | TELEGRAM_TIMEOUT | timeout for telegram API requests | 60 |
+| cron | TELEGRAM_CRON | enable notification only on schedule | `* * * * *` |
+
+
+### [WEBHOOK] / Webhook Notifier
+
+| config.ini | environment | description | default | required | variables |
+|------------|-------------|-------------|---------|----------|-----------|
+| enabled | WEBHOOK | enable Webhook notifications | `false` |
+| URL | WEBHOOK_URL | webhook endpoint | | YES |
+| Method | WEBHOOK_METHOD | request method | `POST` |
+| body | WEBHOOK_BODY | request body | `''` | | YES |
+| type | WEBHOOK_TYPE | request content type | `text/plain` |
+| headers | WEBHOOK_HEADERS | additional request headers as JSON | `{}` |
+| timeout | WEBHOOK_TIMEOUT | request timeout | `60` |
+| cron | WEBHOOK_CRON | enable notification only on schedule | `* * * * *` |
