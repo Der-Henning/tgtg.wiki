@@ -119,7 +119,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | enabled | IFTTT | enable IFTTT notifications | `false` |
 | event | IFTTT_EVENT | IFTTT webhook event |  | YES |
 | key | IFTTT_KEY | IFTTT webhook key |  | YES |
-| Body | IFTTT_BODY | JSON message body | `{"value1": "${{display_name}}", "value2": ${{items_available}}, "value3": "https://share.toogoodtogo.com/item/${{item_id}}"}` | | YES |
+| Body | IFTTT_BODY | JSON message body | `{"value1": "${{display_name}}", "value2": ${{items_available}}, "value3": "https://share.toogoodtogo.com/item/ ${{item_id}}"}` | | YES |
 | timeout | IFTTT_TIMEOUT | timeout for API requests | 60 |
 | cron | IFTTT_CRON | enable notification only on schedule | `* * * * *` |
 
@@ -131,7 +131,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | enabled | TELEGRAM | enable Telegram notifications | `false` |
 | token | TELEGRAM_TOKEN | Telegram Bot token | | YES |
 | chat_ids | TELEGRAM_CHAT_IDS | comma-separated list of chat ids |
-| body | TELEGRAM_BODY | message body | `*${{display_name}}*\n*Available*: ${{items_available}}\n*Price*: ${{price}} ${{currency}}\n*Pickup*: ${{pickupdate}}` | | YES
+| body | TELEGRAM_BODY | message body | `*${{display_name}}* \n*Available*: ${{items_available}}\n*Price*: ${{price}} ${{currency}}\n*Pickup*: ${{pickupdate}}` | | YES
 | timeout | TELEGRAM_TIMEOUT | timeout for telegram API requests | 60 |
 | cron | TELEGRAM_CRON | enable notification only on schedule | `* * * * *` |
 
