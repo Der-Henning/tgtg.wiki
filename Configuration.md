@@ -53,7 +53,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Debug | DEBUG | enable debugging mode | `false` | 
 | SleepTime | SLEEP_TIME | time between two consecutive scans in seconds | `60` | 
 | ScheduleCron | SCHEDULE_CRON | run only on schedule | `* * * * *` | 
-| ItemIDs | ITEM_IDS | additional (none favorite) items to scan |  
+| ItemIDs | ITEM_IDS | comma-separated list of additional (none favorite) items to scan |  
 | Metrics | METRICS | enable Prometheus metrics HTTP server | `false` | 
 | MetricsPort | METRICS_PORTS | port for metrics server | `8000` | 
 | DisableTests | DISABLE_TESTS | disable test notifications on startup | `false` | 
