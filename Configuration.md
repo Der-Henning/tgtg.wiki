@@ -70,6 +70,10 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | RefreshToken | TGTG_REFRESH_TOKEN | TGTG API Refresh Token | 
 | UserId | TGTG_USER_ID | TGTG API user ID | 
 | Datadome | TGTG_DATADOME | TGTG API datadome protection cookie | 
+| Timeout | TGTG_TIMEOUT | timeout for API requests | `60` |
+| AccessTokenLifetime | TGTG_ACCESS_TOKEN_LIFETIME | Access token lifetime in seconds | `14400` |
+| MaxPollingTries | TGTG_MAX_POLLING_TRIES | max polling retries during login | `24` |
+| PollingWaitTime | TGTG_POLLING_WAIT_TIME | time in seconds between polling retries | `5` |
 
 
 ### [CONSOLE] / Console Notifier
@@ -116,6 +120,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | event | IFTTT_EVENT | IFTTT webhook event |  | YES |
 | key | IFTTT_KEY | IFTTT webhook key |  | YES |
 | Body | IFTTT_BODY | JSON message body | `{"value1": "${{display_name}}", "value2": ${{items_available}}, "value3": "https://share.toogoodtogo.com/item/${{item_id}}"}` | | YES |
+| timeout | IFTTT_TIMEOUT | timeout for API requests | 60 |
 | cron | IFTTT_CRON | enable notification only on schedule | `* * * * *` |
 
 
