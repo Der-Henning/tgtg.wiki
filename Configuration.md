@@ -94,7 +94,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Sender | SMTP_SENDER | mail sender |
 | Recipient | SMTP_RECIPIENT | mail recipient | | YES |
 | Subject | SMTP_SUBJECT | mail subject | `New Magic Bags` | | YES |
-| Body | SMTP_BODY | mail body | `<b>${{display_name}}</b> </br> New Amount: ${{items_available}}` | | YES |
+| Body | SMTP_BODY | html mail body | `<b>${{display_name}}</b> </br> New Amount: ${{items_available}}` | | YES |
 | cron | SMTP_CRON | enable notification only on schedule | `* * * * *` |
 
 
