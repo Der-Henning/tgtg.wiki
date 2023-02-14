@@ -48,17 +48,17 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 ### [MAIN] / general settings
 
-| config.ini | environment | description | default | required | variables |
-|------------|-------------|-------------|---------|----------|-----------|
-| Debug | DEBUG | Enable debugging mode | `false` | |
-| SleepTime | SLEEP_TIME | Time between two consecutive scans in seconds | `60` | |
-| ScheduleCron | SCHEDULE_CRON | Run only on schedule | `* * * * *` | |
-| ItemIDs | ITEM_IDS | Additional (none favorite) items to scan |  | |
-| Metrics | METRICS | Enable Prometheus metrics HTTP server | `false` | |
-| MetricsPort | METRICS_PORTS | Port for metrics server | `8000` | |
-| DisableTests | DISABLE_TESTS | Disable test notifications on startup | `false` | |
-| quiet | QUIET | Minimal console output | `false` | |
-| locale | LOCALE | Localization | `en_US` | |
+| config.ini | environment | description | default |
+|------------|-------------|-------------|---------|
+| Debug | DEBUG | Enable debugging mode | `false` | 
+| SleepTime | SLEEP_TIME | Time between two consecutive scans in seconds | `60` | 
+| ScheduleCron | SCHEDULE_CRON | Run only on schedule | `* * * * *` | 
+| ItemIDs | ITEM_IDS | Additional (none favorite) items to scan |  
+| Metrics | METRICS | Enable Prometheus metrics HTTP server | `false` | 
+| MetricsPort | METRICS_PORTS | Port for metrics server | `8000` | 
+| DisableTests | DISABLE_TESTS | Disable test notifications on startup | `false` | 
+| quiet | QUIET | Minimal console output | `false` | 
+| locale | LOCALE | Localization | `en_US` | 
 
 
 ### [TGTG] / TGTG account
