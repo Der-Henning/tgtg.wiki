@@ -50,28 +50,28 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 | config.ini | environment | description | default |
 |------------|-------------|-------------|---------|
-| Debug | DEBUG | Enable debugging mode | `false` | 
-| SleepTime | SLEEP_TIME | Time between two consecutive scans in seconds | `60` | 
-| ScheduleCron | SCHEDULE_CRON | Run only on schedule | `* * * * *` | 
-| ItemIDs | ITEM_IDS | Additional (none favorite) items to scan |  
-| Metrics | METRICS | Enable Prometheus metrics HTTP server | `false` | 
-| MetricsPort | METRICS_PORTS | Port for metrics server | `8000` | 
-| DisableTests | DISABLE_TESTS | Disable test notifications on startup | `false` | 
-| quiet | QUIET | Minimal console output | `false` | 
-| locale | LOCALE | Localization | `en_US` | 
+| Debug | DEBUG | enable debugging mode | `false` | 
+| SleepTime | SLEEP_TIME | time between two consecutive scans in seconds | `60` | 
+| ScheduleCron | SCHEDULE_CRON | run only on schedule | `* * * * *` | 
+| ItemIDs | ITEM_IDS | additional (none favorite) items to scan |  
+| Metrics | METRICS | enable Prometheus metrics HTTP server | `false` | 
+| MetricsPort | METRICS_PORTS | port for metrics server | `8000` | 
+| DisableTests | DISABLE_TESTS | disable test notifications on startup | `false` | 
+| quiet | QUIET | minimal console output | `false` | 
+| locale | LOCALE | localization | `en_US` | 
 
 
 ### [TGTG] / TGTG account
 
 | config.ini | environment | description | default | required |
 |------------|-------------|-------------|---------|:----------:|
-| Username | TGTG_USERNAME | Email connected to your TGTG Account |  | YES |
+| Username | TGTG_USERNAME | email connected to your TGTG Account |  | YES |
 | AccessToken | TGTG_ACCESS_TOKEN | TGTG API Access Token |  
 | RefreshToken | TGTG_REFRESH_TOKEN | TGTG API Refresh Token | 
 | UserId | TGTG_USER_ID | TGTG API user ID | 
 | Datadome | TGTG_DATADOME | TGTG API datadome protection cookie | 
 | Timeout | TGTG_TIMEOUT | timeout for API requests | `60` |
-| AccessTokenLifetime | TGTG_ACCESS_TOKEN_LIFETIME | Access token lifetime in seconds | `14400` |
+| AccessTokenLifetime | TGTG_ACCESS_TOKEN_LIFETIME | access token lifetime in seconds | `14400` |
 | MaxPollingTries | TGTG_MAX_POLLING_TRIES | max polling retries during login | `24` |
 | PollingWaitTime | TGTG_POLLING_WAIT_TIME | time in seconds between polling retries | `5` |
 
@@ -93,12 +93,12 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Port | SMTP_PORT | SMTP server port | `587` |
 | TLS | SMTP_TLS | enable TLS | `true`|
 | SSL | SMTP_SSL | enable SSL | `false` |
-| Username | SMTP_USERNAME | Login username | 
-| Password | SMTP_PASSWORD | Login password |
-| Sender | SMTP_SENDER | mail sender |
-| Recipient | SMTP_RECIPIENT | mail recipient | | YES |
-| Subject | SMTP_SUBJECT | mail subject | `New Magic Bags` | | YES |
-| Body | SMTP_BODY | html mail body | `<b>${{display_name}}</b> </br> New Amount: ${{items_available}}` | | YES |
+| Username | SMTP_USERNAME | login username | 
+| Password | SMTP_PASSWORD | login password |
+| Sender | SMTP_SENDER | email sender |
+| Recipient | SMTP_RECIPIENT | email recipient | | YES |
+| Subject | SMTP_SUBJECT | email subject | `New Magic Bags` | | YES |
+| Body | SMTP_BODY | email html body | `<b>${{display_name}}</b> </br> New Amount: ${{items_available}}` | | YES |
 | cron | SMTP_CRON | enable notification only on schedule | `* * * * *` |
 
 
