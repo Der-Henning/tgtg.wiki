@@ -21,21 +21,21 @@ Example to include the display name of the item: `${{display_name}}`
 
 | variable | description | example |
 |----------|-------------|---------|
-| item_id | unique identifier of the item | `123456` |
+| item_id | unique identifier of the item | `774625` |
 | items_available | number of available items | `2` |
-| display_name | name of the item as in the APP |
-| description | item description |
-| price | item price | `5.50` |
-| currency | | `EUR` |
+| display_name | name of the item as in the APP | `Chutney Indian Food - Hamburg – Europapassage 2.OG` |
+| description | item description | `Rette eine Magic Bag mit leckerem indischen Essen.` |
+| price | item price including taxes | `3.20` |
+| currency |  | `EUR` |
 | pickupdate | formatted string | `tomorrow, 18:00 - 21:50` |
 | favorite | is favorite | `YES` or `NO` |
-| rating |  | `3.5` |
+| rating | overall rating | `3.3` |
 | buffet | is buffet | `YES` or `NO` |
 | item_category |  | `MEAL` |
 | item_name |  |
 | packaging_option |  | `BAG_ALLOWED` |
 | pickup_location |  | `Ballindamm 40, 20095 Hamburg, Deutschland` |
-| store_name | |
+| store_name | | `Chutney Indian Food` |
 | item_logo | item logo url | `https://tgtg-mkt-cms-prod.s3.eu-west-1.amazonaws.com/13512/TGTG_Icon_White_Cirle_1988x1988px_RGB.png` |
 | item_cover | item cover url | `https://images.tgtg.ninja/standard_images/GENERAL/other1.jpg` |
 | scanned_on | timestamp when the item was scanned | `2023-02-14 20:43:21` |
@@ -63,27 +63,27 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 ### [TGTG] / TGTG account
 
-| config.ini | environment | description | default | required | variables |
-|------------|-------------|-------------|---------|----------|-----------|
+| config.ini | environment | description | default | required |
+|------------|-------------|-------------|---------|:----------:|
 | Username | TGTG_USERNAME | Email connected to your TGTG Account |  | YES |
-| AccessToken | TGTG_ACCESS_TOKEN | TGTG API Access Token |  | |
-| RefreshToken | TGTG_REFRESH_TOKEN | TGTG API Refresh Token | | |
-| UserId | TGTG_USER_ID | TGTG API user ID | | |
-| Datadome | TGTG_DATADOME | TGTG API datadome protection cookie | | |
+| AccessToken | TGTG_ACCESS_TOKEN | TGTG API Access Token |  
+| RefreshToken | TGTG_REFRESH_TOKEN | TGTG API Refresh Token | 
+| UserId | TGTG_USER_ID | TGTG API user ID | 
+| Datadome | TGTG_DATADOME | TGTG API datadome protection cookie | 
 
 
 ### [CONSOLE] / Console Notifier
 
-| config.ini | environment | description | default | required | variables |
-|------------|-------------|-------------|---------|----------|-----------|
+| config.ini | environment | description | default | required if enabled | variables |
+|------------|-------------|-------------|---------|:----------:|:-----------:|
 | enabled | CONSOLE | enable console notifications | `false` | |
 | body | CONSOLE_BODY | message body | `${{scanned_on}} ${{display_name}} - new amount: ${{items_available}}` | | YES |
 | cron | CONSOLE_CRON | enable notification only on schedule | `* * * * *` |
 
 ### [SMTP] / SMTP Notifier
 
-| config.ini | environment | description | default | required | variables |
-|------------|-------------|-------------|---------|----------|-----------|
+| config.ini | environment | description | default | required if enabled | variables |
+|------------|-------------|-------------|---------|:----------:|:-----------:|
 | enabled | SMTP | enable SMTP notifications | `false` |
 | Host | SMTP_HOST | SMTP server host | `smtp.gmail.com` |
 | Port | SMTP_PORT | SMTP server port | `587` |
@@ -100,8 +100,8 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 ### [PUSHSAFER] / Pushsafer Notifier
 
-| config.ini | environment | description | default | required | variables |
-|------------|-------------|-------------|---------|----------|-----------|
+| config.ini | environment | description | default | required if enabled | variables |
+|------------|-------------|-------------|---------|:----------:|:-----------:|
 | enabled | PUSH_SAFER | enable Pushsafer notifications | `false` |
 | Key | PUSH_SAFER_KEY | Pushsafer API key | | YES |
 | DeviceID | PUSH_SAFER_DEVICE_ID | Pushsafer device ID | | YES |
@@ -110,8 +110,8 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 ### [IFTTT] / IFTTT Notifier
 
-| config.ini | environment | description | default | required | variables |
-|------------|-------------|-------------|---------|----------|-----------|
+| config.ini | environment | description | default | required if enabled | variables |
+|------------|-------------|-------------|---------|:----------:|:-----------:|
 | enabled | IFTTT | enable IFTTT notifications | `false` |
 | event | IFTTT_EVENT | IFTTT webhook event |  | YES |
 | key | IFTTT_KEY | IFTTT webhook key |  | YES |
@@ -121,8 +121,8 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 ### [TELEGRAM] / Telegram Notifier
 
-| config.ini | environment | description | default | required | variables |
-|------------|-------------|-------------|---------|----------|-----------|
+| config.ini | environment | description | default | required if enabled | variables |
+|------------|-------------|-------------|---------|:----------:|:-----------:|
 | enabled | TELEGRAM | enable Telegram notifications | `false` |
 | token | TELEGRAM_TOKEN | Telegram Bot token | | YES |
 | chat_ids | TELEGRAM_CHAT_IDS | comma-separated list of chat ids |
@@ -133,8 +133,8 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 ### [WEBHOOK] / Webhook Notifier
 
-| config.ini | environment | description | default | required | variables |
-|------------|-------------|-------------|---------|----------|-----------|
+| config.ini | environment | description | default | required if enabled | variables |
+|------------|-------------|-------------|---------|:----------:|:-----------:|
 | enabled | WEBHOOK | enable Webhook notifications | `false` |
 | URL | WEBHOOK_URL | webhook endpoint | | YES |
 | Method | WEBHOOK_METHOD | request method | `POST` |
