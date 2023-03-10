@@ -135,6 +135,32 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Timeout | TELEGRAM_TIMEOUT | timeout for telegram API requests | 60 |
 | Cron | TELEGRAM_CRON | enable notification only on schedule | `* * * * *` |
 
+### [APPRISE] / Apprise Notifier
+
+| config.ini | environment | description | default | required if enabled | variables |
+|------------|-------------|-------------|---------|:----------:|:-----------:|
+| Enabled | APPRISE | enable Apprise notifications | `false` |
+| URL | APPRISE_URL | Apprise Server URL | | YES |
+| Title | APPRISE_TITLE | Notification title | `New Magic Bags` | | YES |
+| Body | APPRISE_BODY | Notification body | `${{display_name}} - new amount: ${{items_available}} - https://share.toogoodtogo.com/item/${{item_id}}` | | YES |
+| Cron | APPRISE_CRON | enable notification only on schedule | `* * * * *` |
+
+### [NTFY] / Ntfy Notifier
+
+| config.ini | environment | description | default | required if enabled | variables |
+|------------|-------------|-------------|---------|:----------:|:-----------:|
+| Enabled | NTFY | enable Ntfy notifications | `false` |
+| Server | NTFY_SERVER | Ntfy server URL | `https://ntfy.sh` | YES |
+| Topic | NTFY_TOPIC | Ntfy topic | | YES |
+| Title | NTFY_TITLE | Notification title | `New TGTG items` | | YES |
+| Message | NTFY_MESSAGE | Notification message | `${{display_name}} - New Amount: ${{items_available}} - https://share.toogoodtogo.com/item/${{item_id}}` | | YES |
+| Priority | NTFY_PRIORITY | | `default` |
+| Tags | NTFY_TAGS | comma-separated list of tags | `shopping,tgtg` | | YES |
+| Click | NTFY_CLICK | URL to open on click | `https://share.toogoodtogo.com/item/${{item_id}}` | | YES |
+| Username | NTFY_USERNAME | auth username | 
+| Password | NTFY_PASSWORD | auth password |
+| Timeout | NTFY_TIMEOUT | timeout for Ntfy requests | 60 |
+| Cron | NTFY_CRON | enable notification only on schedule | `* * * * *` |
 
 ### [WEBHOOK] / Webhook Notifier
 
@@ -146,5 +172,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Body | WEBHOOK_BODY | request body | `''` | | YES |
 | Type | WEBHOOK_TYPE | request content type | `text/plain` |
 | Headers | WEBHOOK_HEADERS | additional request headers as JSON | `{}` |
+| Username | WEBHOOK_USERNAME | basic authentication username |
+| Password | WEBHOOK_PASSWORD | basic authentication password |
 | Timeout | WEBHOOK_TIMEOUT | request timeout | `60` |
 | Cron | WEBHOOK_CRON | enable notification only on schedule | `* * * * *` |
