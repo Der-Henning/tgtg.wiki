@@ -119,7 +119,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Enabled | IFTTT | enable IFTTT notifications | `false` |
 | Event | IFTTT_EVENT | IFTTT webhook event |  | YES |
 | Key | IFTTT_KEY | IFTTT webhook key |  | YES |
-| Body | IFTTT_BODY | JSON message body | `{"value1": "${{display_name}}", "value2": ${{items_available}}, "value3": "https://share.toogoodtogo.com/item/ ${{item_id}}"}` | | YES |
+| Body | IFTTT_BODY | JSON message body | `{"value1": "${{display_name}}", "value2": ${{items_available}}, "value3": "https://share.toogoodtogo.com/item/${{item_id}}"}` | | YES |
 | Timeout | IFTTT_TIMEOUT | timeout for API requests | 60 |
 | Cron | IFTTT_CRON | enable notification only on schedule | `* * * * *` |
 
@@ -137,12 +137,14 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 
 ### [APPRISE] / Apprise Notifier
 
+For details on the service URL configuration see https://github.com/caronc/apprise.
+
 | config.ini | environment | description | default | required if enabled | variables |
 |------------|-------------|-------------|---------|:----------:|:-----------:|
 | Enabled | APPRISE | enable Apprise notifications | `false` |
-| URL | APPRISE_URL | Apprise Server URL | | YES |
+| URL | APPRISE_URL | Service URL | | YES |
 | Title | APPRISE_TITLE | Notification title | `New Magic Bags` | | YES |
-| Body | APPRISE_BODY | Notification body | `${{display_name}} - new amount: ${{items_available}} - https://share.toogoodtogo.com/item/ ${{item_id}}` | | YES |
+| Body | APPRISE_BODY | Notification body | `${{display_name}} - new amount: ${{items_available}} - https://share.toogoodtogo.com/item/${{item_id}}` | | YES |
 | Cron | APPRISE_CRON | enable notification only on schedule | `* * * * *` |
 
 ### [NTFY] / Ntfy Notifier
@@ -153,10 +155,10 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Server | NTFY_SERVER | Ntfy server URL | `https://ntfy.sh` | YES |
 | Topic | NTFY_TOPIC | Ntfy topic | | YES |
 | Title | NTFY_TITLE | Notification title | `New TGTG items` | | YES |
-| Message | NTFY_MESSAGE | Notification message | `${{display_name}} - New Amount: ${{items_available}} - https://share.toogoodtogo.com/item/ ${{item_id}}` | | YES |
+| Message | NTFY_MESSAGE | Notification message | `${{display_name}} - New Amount: ${{items_available}} - https://share.toogoodtogo.com/item/${{item_id}}` | | YES |
 | Priority | NTFY_PRIORITY | | `default` |
 | Tags | NTFY_TAGS | comma-separated list of tags | `shopping,tgtg` | | YES |
-| Click | NTFY_CLICK | URL to open on click | `https://share.toogoodtogo.com/item/ ${{item_id}}` | | YES |
+| Click | NTFY_CLICK | URL to open on click | `https://share.toogoodtogo.com/item/${{item_id}}` | | YES |
 | Username | NTFY_USERNAME | auth username | 
 | Password | NTFY_PASSWORD | auth password |
 | Timeout | NTFY_TIMEOUT | timeout for Ntfy requests | 60 |
