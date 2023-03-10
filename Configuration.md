@@ -153,7 +153,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Server | NTFY_SERVER | Ntfy server URL | `https://ntfy.sh` | YES |
 | Topic | NTFY_TOPIC | Ntfy topic | | YES |
 | Title | NTFY_TITLE | Notification title | `New TGTG items` | | YES |
-| Message | NTFY_MESSAGE | Notification message | `${{display_name}} - New Amount: ${{items_available}} - https://share.toogoodtogo.com/item/${{item_id}}` | | YES |
+| Message | NTFY_MESSAGE | Notification message | `${{display_name}} - New Amount: ${{items_available}} - https://share.toogoodtogo.com/item/ ${{item_id}}` | | YES |
 | Priority | NTFY_PRIORITY | | `default` |
 | Tags | NTFY_TAGS | comma-separated list of tags | `shopping,tgtg` | | YES |
 | Click | NTFY_CLICK | URL to open on click | `https://share.toogoodtogo.com/item/ ${{item_id}}` | | YES |
