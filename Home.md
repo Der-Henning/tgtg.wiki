@@ -1,4 +1,4 @@
-Welcome to the tgtg wiki!
+Welcome to the TGTG Scanner wiki!
 
 1. [Configuration](https://github.com/Der-Henning/tgtg/wiki/Configuration)
     1. [Basic configuration](https://github.com/Der-Henning/tgtg/wiki/Configuration#basic-configuration)
