@@ -10,13 +10,15 @@ If you see this error you where blocked from using the TGTG API. It is usually c
 4. Try using a different IP. Most ISP provide a new IP when you reconnect your internet connection.
 5. Wait some time. In most cases the error disappears after 24h.
 
-## 2. How do I setup the tgtg-scanner in the Synology DSM Docker app?
+## 2. How do I set up the tgtg-scanner in the Synology DSM Docker app?
 
-Create the container as described in the official documentation [Creating a Container](https://kb.synology.com/en-us/DSM/help/Docker/docker_container?version=7). Setup the environment as described in the `docker-compose.yml`. You don't have to setup any volumes. The container will create a volume for persistent storage of your tgtg credentials by itself.
+Create the container as described in the official documentation [Creating a Container](https://kb.synology.com/en-us/DSM/help/Docker/docker_container?version=7). Set up the environment as described in the `docker-compose.yml`. You don't have to set up any volumes. The container will create a volume for persistent storage of your tgtg credentials by itself.
+
+If you see the error `ERROR SAVING CREDENTIALS! - [ERRNO 13]` in your log ([#310](https://github.com/Der-Henning/tgtg/issues/310)), the scanner has no permission to write the token files into the `/token` directory. To fix the permission run `chown 1001:1001 /volume1/docker/tgtg/tokens` on your Synology. You may need to adjust the path according to your setup.
 
 ## 3. How do I create a Telegram Bot?
 
-You can create a new bot using the @BotFather. Simply start a conversation with @BotFather and send `/newbot`. You will receive an API token for the bot. Enter this token in your config. On the next start the scanner will help you obtain the chat_id.
+You can create a new bot using @BotFather. Simply start a conversation with @BotFather and send `/newbot`. You will receive an API token for the bot. Enter this token in your config. On the next start, the scanner will help you obtain the chat_id.
 
-For more information about the @BotFather please refere to the official documentation:
+For more information about the @BotFather please refer to the official documentation:
 https://core.telegram.org/bots#6-botfather
