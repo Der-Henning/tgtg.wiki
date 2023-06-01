@@ -136,6 +136,11 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | Timeout | TELEGRAM_TIMEOUT | timeout for telegram API requests | 60 |
 | Cron | TELEGRAM_CRON | enable notification only on schedule | `* * * * *` |
 
+#### Note on Markdown V2
+As of Version 1.17.0 the Telegram Notifier uses the Markdown V2 parser of the Telegram API.
+This requires all special markdown characters, that should not be parsed as markdown commands, to be escaped with a preceding `\`.
+The special characters are `_`, `*`, `[`, `]`, `(`, `)`, `~`, `` ` ``, `>`, `#`, `+`, `-`, `=`, `|`, `{`, `}`, `.` and `!`.
+
 ### [APPRISE] / Apprise Notifier
 
 For details on the service URL configuration see https://github.com/caronc/apprise.
