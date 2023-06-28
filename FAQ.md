@@ -22,3 +22,16 @@ You can create a new bot using @BotFather. Simply start a conversation with @Bot
 
 For more information about the @BotFather please refer to the official documentation:
 https://core.telegram.org/bots#6-botfather
+
+## 4. How does the reservation feature work?
+
+Currently, the reservation feature only works with the telegram bot included in the telegram notifier. At the moment the bot cannot buy a magic bag. It can only reserve a magic bag and hold it for up to 5 minutes. After this time or when you cancel the reservation the bag will be available again.
+
+To buy the magic bag you have to cancel the reservation with the telegram bot, which makes the item available again. Now you can click and buy it in the official TGTG app.
+
+The bot implements the following commands.
+
++ \reserve: Lists all your favorite magic bags. Clicking on each of the items will trigger a reservation for one bag as soon as it is available.
++ \reservations: Lists all magic bags you activated with \reserve that have not yet been triggered. Click to cancel the reservation for the next available bag.
++ \orders: Lists all triggered and active reservations. Click to cancel the reservation.
++ \cancelall: Cancel all active reservations.
