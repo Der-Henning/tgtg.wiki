@@ -19,15 +19,17 @@ Some of the following options allow the inclusion of special variables that cont
 
 Example to include the display name of the item: `${{display_name}}`
 
-| variable | description | example |
-|----------|-------------|---------|
+Variables with the `locale` property are affected by the `locale` option and returned in the given language.
+
+| variable | description | example | locale |
+|----------|-------------|---------|--------|
 | item_id | unique identifier of the item | `774625` |
 | items_available | number of available items | `2` |
 | display_name | name of the item as in the APP | `Chutney Indian Food - Hamburg – Europapassage 2.OG` |
 | description | item description | `Rette eine Magic Bag mit leckerem indischen Essen.` |
 | price | item price including taxes | `3.20` |
 | currency |  | `EUR` |
-| pickupdate | formatted string | `tomorrow, 18:00 - 21:50` |
+| pickupdate | formatted string | `tomorrow, 18:00 - 21:50` | YES |
 | favorite | is favorite | `YES` or `NO` |
 | rating | overall rating | `3.3` |
 | buffet | is buffet | `YES` or `NO` |
