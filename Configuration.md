@@ -59,7 +59,7 @@ For formatting support see: https://crontab.guru/#*_12-14_*_*_1-5
 | DisableTests | DISABLE_TESTS | disable test notifications on startup | `false` | 
 | Quiet | QUIET | minimal console output | `false` | 
 | Locale | LOCALE | localization | `en_US` | 
-| | TZ | timezone for docker based setups | `Europe/Berlin` |
+| | TZ | timezone for docker based setups |  |
 
 
 ### [TGTG] / TGTG account
